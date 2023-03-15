@@ -241,8 +241,27 @@ Authorization: Bearer <token>
 
 ### Datos solicitados al cliente para darse de alta como parametros en la url
 
+```
+{{id_usuario_api}}
+{{id_servicio_api}}
+```
+
+**Respuesta 200 Ok**
+
+```json
+
+{
+    "mensaje": "${nombre servicio} asociado al ${id usuario} eliminado con éxito"
+}
+```
+
+**Respuesta 206 Partial Content**
 
 
-
+```json
+{
+    "message": "no hay datos asociados"
+}
+```
 
 
