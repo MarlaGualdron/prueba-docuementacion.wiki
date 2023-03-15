@@ -15,17 +15,18 @@ Este servicio crea un registro en la tabla usuario_api, la cual tiene una FK que
     "nombre_empresa" : { 
       "type": "string",
        "required": true
-},
+     },
     "email": { 
       "type": "string",
-       "required": true
-},
+      "required": true
+     },
     "contrasena":{ 
       "type": "string",
-       "required": true
-}
+      "required": true
+    }
 }
 ```
+### Ejemplo
 
 ```json
 {
@@ -89,7 +90,7 @@ Este servicio asociará un servicio_api de la base de datos a un usuario api
 	}
 }
 ```
-
+### Ejemplo
 ```json
 {
     "nombre_empresa":"testintg",
