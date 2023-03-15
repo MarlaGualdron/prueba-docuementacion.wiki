@@ -71,7 +71,7 @@ La empresa ya se encuentre dada de alta al servicio api de cobromix con anterior
 
 Este servicio asociará un servicio_api de la base de datos a un usuario api
 
-### Header Authorization
+### Header Authorization Requerido
 
 ```
 Authorization: Bearer <token>
