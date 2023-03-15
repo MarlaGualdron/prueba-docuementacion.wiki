@@ -67,7 +67,7 @@ La empresa ya se encuentre dada de alta al servicio api de cobromix con anterior
 ```
 
 
-### Asociacion e una empresa a un servicio_api 
+### Asociacion de una empresa a un servicio_api 
 
 Este servicio asociará un servicio_api de la base de datos a un usuario api
 
