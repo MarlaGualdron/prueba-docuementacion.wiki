@@ -61,7 +61,7 @@ La empresa ya se encuentre dada de alta al servicio api de cobromix con anterior
     "message": "La empresa testintg ha sido registrada con anterioridad a nuestro servicio api "
 }
 ```
-ó
+- Si los datos de la empresa no se encuentran como usuario empresa
 
 ```json
 
@@ -70,6 +70,20 @@ La empresa ya se encuentre dada de alta al servicio api de cobromix con anterior
 }
 
 ```
+- Caso de un dato faltante en el body
+
+```json
+
+{
+    "message": "algun dato en el body no es correcto o no se encuentra",
+    "location": "req.body"
+}
+```
+
+### Servicio de autorización
+
+Este servicio genera un token con los datos de la empresa, servicio el cual debe ser consumido con anterioridad para poder pasar ese token a los servicios que lo requieran
+
 
 
 ### Asociacion de una empresa a un servicio_api 
