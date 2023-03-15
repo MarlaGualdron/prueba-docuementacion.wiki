@@ -8,7 +8,7 @@
 
 Este servicio crea un registro en la tabla usuario_api, la cual tiene una FK que la asocia a la tabla usuario_empresa para verificiar si dicha empresa ya tiene el alta en cobromix previamente. 
 
-### Envío de datos desde el cliente
+### Envío de datos desde el cliente en el body
 
 ```json
 {
@@ -67,12 +67,17 @@ La empresa ya se encuentre dada de alta al servicio api de cobromix con anterior
 ```
 
 
-
 ### Asociacion e una empresa a un servicio_api 
 
 Este servicio asociará un servicio_api de la base de datos a un usuario api
 
-### Datos solicitados al cliente para darse de alta 
+### Header Authorization
+
+```
+Authorization: Bearer <token>
+```
+
+### Datos solicitados al cliente para darse de alta desde el body
 
 ```json
 {
