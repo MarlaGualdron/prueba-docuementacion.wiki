@@ -113,6 +113,25 @@ Authorization: Bearer <token>
     "categoria" : "test"
 }
 ```
+ ### Respuesta desde el servidor para este servicio 
+
+**Respuesta 200 Ok**
+
+```json
+
+{
+    "message": "servicio ${nombre servicio} adherido con èxito a ${nombre empresa}"
+}
+```
+
+**Respuesta 400 Bad request**
+
+```json
+
+{
+    "message": "Token invalido"
+}
+```
 
 
 
