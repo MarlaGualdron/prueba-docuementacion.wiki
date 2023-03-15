@@ -132,7 +132,19 @@ Authorization: Bearer <token>
     "message": "Token invalido"
 }
 ```
+ó
 
+En el caso de que falte algun parametro en el body
+
+```json
+
+{
+    "message": "los datos ingresados son incorrectos",
+    "param": "nombre_empresa, nombre_servicio_api, categoria",
+    "location": "req.body"
+}
+
+```
 
 
 
