@@ -1,1 +1,67 @@
-# Desarrollo del servicio 
+# Explicación de desarrollo de servicio 
+
+- La idea de este desarrollo es generar la exposición de servicios hacia las empresas.
+
+## Listado de servicios
+
+### Alta de la empresa al servicio api
+
+Este servicio crea un registro en la tabla usuario_api, la cual tiene una FK que la asocia a la tabla usuario_empresa para verificiar si dicha empresa ya tiene el alta en cobromix previamente. 
+
+### Envío de datos desde el cliente
+
+```json
+{
+    "nombre_empresa" : "string",
+    "email": "string",
+    "contrasena":"string"
+}
+```
+
+```json
+{
+    "nombre_empresa" : "testintg",
+    "email": "testing@gmail.com",
+    "contrasena":"testing123jdhh"
+}
+```
+
+ ### Respuesta desde el servidor para este servicio 
+
+**Respuesta 200 Ok**
+```json
+{
+    "mensaje": "empresa registrada con éxito",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVm5HY1NKOTNyU0pDMGhRU0pzMGVFOVlQRWxmWjRRaW0iLCJuYW1lIjoidGVzdGlu"
+}
+```
+
+**Respuesta 400 Bad request**
+
+La empresa ya se encuentre dada de alta al servicio api de cobromix con anterioridad
+
+```json
+
+{
+    "message": "La empresa testintg ha sido registrada con anterioridad a nuestro servicio api "
+}
+```
+ó
+
+```json
+
+{
+   "message": "No tenemos registro de datos sobre esta \n      empresa, por favor verifica el nombre de la empresa y que sea como se encuentra registrado en cobromix"
+}
+
+```
+
+
+
+### Asociacion e una empresa a un servicio_api 
+
+Este servicio solicita
+
+
+
+
