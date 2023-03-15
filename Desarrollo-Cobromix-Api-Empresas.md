@@ -263,5 +263,8 @@ Authorization: Bearer <token>
     "message": "no hay datos asociados"
 }
 ```
+### Listado de pagos recibidos
+
+Esta api le facilita a la empresa un listado de los pagos recibidos 
 
 
