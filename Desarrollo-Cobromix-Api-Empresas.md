@@ -12,9 +12,18 @@ Este servicio crea un registro en la tabla usuario_api, la cual tiene una FK que
 
 ```json
 {
-    "nombre_empresa" : "string",
-    "email": "string",
-    "contrasena":"string"
+    "nombre_empresa" : { 
+      "type": "string",
+       "required": true
+},
+    "email": { 
+      "type": "string",
+       "required": true
+},
+    "contrasena":{ 
+      "type": "string",
+       "required": true
+}
 }
 ```
 
@@ -60,7 +69,34 @@ La empresa ya se encuentre dada de alta al servicio api de cobromix con anterior
 
 ### Asociacion e una empresa a un servicio_api 
 
-Este servicio solicita
+Este servicio asociará un servicio_api de la base de datos a un usuario api
+
+### Datos solicitados al cliente para darse de alta 
+
+```json
+{
+	"nombre_empresa": {
+		"type": "String",
+		"required": true
+	},
+	"nombre_servicio_api": {
+		"type": "String",
+		"required": true
+	},
+	"categoria": {
+		"type": "String",
+		"required": true
+	}
+}
+```
+
+```json
+{
+    "nombre_empresa":"testintg",
+    "nombre_servicio_api": "test",
+    "categoria" : "test"
+}
+```
 
 
 
