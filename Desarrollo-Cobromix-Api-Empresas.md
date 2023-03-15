@@ -36,8 +36,8 @@ Este servicio crea un registro en la tabla usuario_api, la cual tiene una FK que
 ```json
 {
     "nombre_empresa" : "testintg",
-    "email": "testing@gmail.com",
-    "contrasena":"testing123jdhh"
+    "email": "test@testing.com",
+    "contrasena":"testing123"
 }
 ```
 
@@ -84,7 +84,72 @@ La empresa ya se encuentre dada de alta al servicio api de cobromix con anterior
 
 Este servicio genera un token con los datos de la empresa, servicio el cual debe ser consumido con anterioridad para poder pasar ese token a los servicios que lo requieran
 
+**URL**
+```
+  Post xxxxxxxx
+```
 
+### Datos solicitados al cliente para darse de alta desde el body
+
+- El secret de la empresa se lo proveerá cobromix, el mismo le servirá para acceder a la autorización en conjunto con la contraseña registrada por el cliente a la hora del registro.
+
+
+```json
+{
+	"email": {
+		"type": "String",
+		"required": true
+	},
+	"contrasena": {
+		"type": "String",
+		"required": true
+	},
+	"secret_empresa": {
+		"type": "String",
+		"required": true
+	}
+}
+```
+
+### Ejemplo
+
+```json
+
+{
+    "email": "test@testing.com",
+    "contrasena":"testing",
+    "secret_empresa": "es un Hash que le genera cobromix en el registro"
+}
+```
+### Respuesta desde el servidor para este servicio 
+
+**Respuesta 200 Ok**
+
+```json
+{
+    "meesage": "usuario autorizado",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIkMm"
+}
+```
+
+**Respuesta 400 Bad request**
+
+- Caso de dato faltante en el body
+
+```json
+{
+    "message": "Faltan datos en el body",
+    "param": "email, contraseña, secret",
+    "location": "req.body"
+}
+```
+- Caso de secret incorrecto
+
+```json
+{
+    "message": "secret incorrecto"
+}
+```
 
 ### Asociacion de una empresa a un servicio_api 
 
@@ -94,7 +159,6 @@ Este servicio asociará un servicio_api de la base de datos a un usuario api
 ```
   Post xxxxxxxx
 ```
-
 ### Header Authorization Requerido
 
 ```
@@ -140,15 +204,16 @@ Authorization: Bearer <token>
 
 **Respuesta 400 Bad request**
 
+- Token inválido
+
 ```json
 
 {
     "message": "Token invalido"
 }
 ```
-ó
 
-En el caso de que falte algun parametro en el body
+- En el caso de que falte algun parametro en el body
 
 ```json
 
@@ -159,6 +224,25 @@ En el caso de que falte algun parametro en el body
 }
 
 ```
+
+### Desasociar un servicio api de una empresa 
+
+Este servicio pasa la columna estado de la tabla servicio api asociado a cero
+
+**URL**
+```
+  Detele xxxxxxxx
+```
+### Header Authorization Requerido
+
+```
+Authorization: Bearer <token>
+```
+
+### Datos solicitados al cliente para darse de alta como parametros en la url
+
+
+
 
 
 
